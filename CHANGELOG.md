@@ -1,5 +1,4 @@
 # Changelog
-# Changelog
 
 ## [1.0.0](https://github.com/mohamm4dx/SilverBullet.Extras/releases/tag/v1.0.0) — 2026-12-15
 
