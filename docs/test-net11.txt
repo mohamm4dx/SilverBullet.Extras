@@ -1,0 +1,7 @@
+xUnit.net v3 In-Process Runner v4.0.4+bc682a7565 (64-bit .NET 11.0.1)
+  Discovering: SilverBullet.Extras.Tests
+  Discovered:  SilverBullet.Extras.Tests
+  Starting:    SilverBullet.Extras.Tests
+  Finished:    SilverBullet.Extras.Tests (ID = '5a77cdaf9aa0929890a92c4372b5d47f5c08697c90662b323cfc632764049f89')
+=== TEST EXECUTION SUMMARY ===
+   SilverBullet.Extras.Tests  Total: 128, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 1.546s

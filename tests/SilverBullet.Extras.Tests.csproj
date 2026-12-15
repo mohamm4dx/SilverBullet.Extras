@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <ProjectReference Include="../src/SilverBullet.Extras.csproj" Condition="'$(UseStandard)' != 'true'" />
+    <ProjectReference Include="../src/SilverBullet.Extras.csproj" Condition="'$(UseStandard)' == 'true'" SetTargetFramework="TargetFramework=netstandard2.1" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(UseStandard)' == 'true'">
+    <DefineConstants>$(DefineConstants);STANDARD_ASSET</DefineConstants>
+  </PropertyGroup>
+</Project>

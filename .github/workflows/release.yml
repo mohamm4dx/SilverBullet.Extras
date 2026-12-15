@@ -1,0 +1,36 @@
+name: Publish NuGet
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    environment: nuget
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+      - name: Require a matching release tag
+        run: |
+          version=$(dotnet msbuild src/SilverBullet.Extras.csproj -getProperty:Version)
+          test "$GITHUB_REF_NAME" = "v$version"
+      - run: dotnet restore
+      - run: dotnet build -c Release --no-restore -warnaserror
+      - run: dotnet run -c Release --project tests --no-build
+      - run: dotnet run -c Release --project tests -p:UseStandard=true
+      - run: dotnet pack src -c Release --no-build -o artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/*nupkg
+          if-no-files-found: error
+      - name: Push package and symbols
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          test -n "$NUGET_API_KEY"
+          dotnet nuget push artifacts/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json

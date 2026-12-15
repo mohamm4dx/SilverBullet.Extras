@@ -1,0 +1,9 @@
+operation,median_ns_per_op,median_bytes_per_op,iterations_per_sample
+lines_original,790519.6,41032.0,500
+lines_current,335.4,0.0,10000
+encode_original,639355.4,32816.0,500
+encode_current,362805.6,16408.0,500
+decode_original,2959875.0,135192.0,100
+decode_current,103122.9,4120.0,1000
+json_current,580.5,80.0,5000
+gzip_read_current,502875.8,21952.0,500
