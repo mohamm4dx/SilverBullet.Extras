@@ -1,6 +1,7 @@
 # Changelog
+# Changelog
 
-## [1.0.0](https://github.com/mohamm4dx/SilverBullet.Extras/releases/tag/v1.0.0) — Unreleased
+## [1.0.0](https://github.com/mohamm4dx/SilverBullet.Extras/releases/tag/v1.0.0) — 2026-12-15
 
 First package candidate. Targets .NET 11 and .NET Standard 2.1.
 
