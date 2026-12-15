@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: nuget
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 11.0.x
@@ -23,7 +23,7 @@ jobs:
       - run: dotnet run -c Release --project tests --no-build
       - run: dotnet run -c Release --project tests -p:UseStandard=true
       - run: dotnet pack src -c Release --no-build -o artifacts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: packages
           path: artifacts/*nupkg
