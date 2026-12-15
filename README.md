@@ -79,6 +79,19 @@ dotnet pack src -c Release --no-build -o artifacts
 
 Tests use the xUnit v3 executable runner, not a test adapter. Both runs use the .NET 11 runtime; each checks the actual loaded library target. See `docs/JSON.md`, `docs/PERFORMANCE.md`, `docs/RELEASE.md` and `CHANGELOG.md` in the source repository.
 
+## Community & Support
+
+Join the SilverBullet community to stay informed about new releases,
+development updates, tutorials, and practical examples.
+
+[![Telegram](https://img.shields.io/badge/Telegram-Join%20Channel-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/SilverBullet_Soft)
+[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-8250DF?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mohamm4dx/SilverBullet.Extras/discussions)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mohamm4dx/SilverBullet.Extras/issues)
+
+- **Telegram** — Release announcements, news, and development updates.
+- **Discussions** — Questions, ideas, and community conversations.
+- **Issues** — Bug reports and feature requests.
+
 ## License
 
 [MIT](https://github.com/mohamm4dx/SilverBullet.Extras/blob/main/LICENSE) · Copyright (c) 2026 SilverBullet Team contributors
