@@ -1,0 +1,54 @@
+name: Publish to GitHub Packages
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Published stable release tag (e.g. v1.0.0)'
+        required: true
+        type: string
+permissions:
+  contents: read
+  packages: write
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+concurrency:
+  group: github-packages-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+      - name: Download and verify stable release package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo '::error::Expected vX.Y.Z'; exit 1; }
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease | jq -e '(.isDraft == false) and (.isPrerelease == false)'
+          package="SilverBullet.Extras.${RELEASE_TAG#v}.nupkg"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$package" --dir artifacts
+          unzip -tq "artifacts/$package"
+          python3 - "artifacts/$package" "${RELEASE_TAG#v}" <<'PY'
+          import sys, zipfile, xml.etree.ElementTree as ET
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              metadata = ET.fromstring(z.read('SilverBullet.Extras.nuspec')).find('{*}metadata')
+              if metadata.findtext('{*}id') != 'SilverBullet.Extras' or metadata.findtext('{*}version') != sys.argv[2]:
+                  sys.exit('Unexpected package ID or version')
+          PY
+          sha256sum "artifacts/$package"
+          echo "PACKAGE_PATH=artifacts/$package" >> "$GITHUB_ENV"
+      - name: Push to GitHub Packages only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dotnet nuget push "$PACKAGE_PATH" \
+            --source "https://nuget.pkg.github.com/${GITHUB_REPOSITORY_OWNER}/index.json" \
+            --api-key "$GITHUB_TOKEN" --skip-duplicate --no-symbols
+          echo "GitHub Packages: SilverBullet.Extras ${RELEASE_TAG#v} — push completed or duplicate skipped." >> "$GITHUB_STEP_SUMMARY"
